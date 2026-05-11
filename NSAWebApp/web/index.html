@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>NSA Field Agent Management</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+            body {
+                min-height: 100vh;
+                background: linear-gradient(135deg, #0f172a, #1e3a8a);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+            }
+            .container {
+                max-width: 800px;
+                width: 100%;
+                background: rgba(255,255,255,0.95);
+                border-radius: 30px;
+                padding: 40px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+                text-align: center;
+                backdrop-filter: blur(2px);
+                transition: transform 0.3s;
+            }
+            .container:hover {
+                transform: scale(1.01);
+            }
+            h1 {
+                color: #1e3a8a;
+                font-size: 2.5rem;
+                margin-bottom: 10px;
+            }
+            h2 {
+                color: #334155;
+                margin-bottom: 30px;
+                font-weight: 400;
+            }
+            .role {
+                background: #f1f5f9;
+                margin: 25px 0;
+                padding: 20px;
+                border-radius: 20px;
+                transition: 0.2s;
+            }
+            .role:hover {
+                background: #e2e8f0;
+            }
+            .role h3 {
+                color: #0f172a;
+                margin-bottom: 15px;
+                font-size: 1.6rem;
+            }
+            a {
+                display: inline-block;
+                margin: 8px 12px;
+                padding: 12px 28px;
+                background: #2563eb;
+                color: white;
+                text-decoration: none;
+                border-radius: 40px;
+                font-weight: bold;
+                transition: 0.3s;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+            a:hover {
+                background: #1d4ed8;
+                transform: translateY(-3px);
+                box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            }
+            @media (max-width: 600px) {
+                .container { padding: 20px; }
+                h1 { font-size: 1.8rem; }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>National Security Agency (NSA)</h1>
+            <h2>Field Agent Management System</h2>
+            <div class="role">
+                <h3>Administrator</h3>
+                <a href="register.jsp">Register New Field Agent</a>
+            </div>
+            <div class="role">
+                <h3>Manager</h3>
+                <a href="ManagerServlet?action=showAll">View All Agents</a>
+                <a href="managerDashboard.jsp">Manager Dashboard & Filters</a>
+            </div>
+        </div>
+    </body>
+</html>

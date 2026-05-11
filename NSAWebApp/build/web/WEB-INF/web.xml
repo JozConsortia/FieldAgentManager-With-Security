@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+    <servlet>
+        <servlet-name>AdminServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.AdminServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ManagerServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.ManagerServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminServlet</servlet-name>
+        <url-pattern>/AdminServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ManagerServlet</servlet-name>
+        <url-pattern>/ManagerServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/LogoutServlet</url-pattern>
+    </servlet-mapping>
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+    <security-constraint>
+        <display-name>AdminConstraint</display-name>
+        <web-resource-collection>
+            <web-resource-name>AdminResources</web-resource-name>
+            <description>This is admin resources</description>
+            <url-pattern>/register.jsp</url-pattern>
+            <url-pattern>/AdminServlet</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <description>authenticate admin.</description>
+            <role-name>admin</role-name>
+            <role-name>manager</role-name>
+        </auth-constraint>
+    </security-constraint>
+    <security-constraint>
+        <display-name>ManagerConstraint</display-name>
+        <web-resource-collection>
+            <web-resource-name>Manager</web-resource-name>
+            <description>This is manager resources</description>
+            <url-pattern>/register.jsp</url-pattern>
+            <url-pattern>/manangerDashboard.jsp</url-pattern>
+            <url-pattern>/displayOldest.jsp</url-pattern>
+            <url-pattern>/displayAgents.jsp</url-pattern>
+            <url-pattern>/ManagerServlet</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <description>Authenticate manager</description>
+            <role-name>manager</role-name>
+        </auth-constraint>
+    </security-constraint>
+    <login-config>
+        <auth-method>FORM</auth-method>
+        <realm-name>file</realm-name>
+        <form-login-config>
+            <form-login-page>/login.jsp</form-login-page>
+            <form-error-page>/login_error.jsp</form-error-page>
+        </form-login-config>
+    </login-config>
+    <security-role>
+        <description>This is admin role</description>
+        <role-name>admin</role-name>
+    </security-role>
+    <security-role>
+        <description>This is manager role.</description>
+        <role-name>manager</role-name>
+    </security-role>
+</web-app>
